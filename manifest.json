@@ -1,0 +1,11 @@
+{
+    "display_name": "智绘姬 · TT 横竖屏适配",
+    "loading_order": 15,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "L201209",
+    "version": "1.0.0",
+    "homePage": "https://github.com/L201209/chatu8-tt-ios"
+}
