@@ -4,13 +4,52 @@
     const root = document.documentElement;
     const ios = /iPhone|iPod|iPad/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (!ios && !navigator.maxTouchPoints && !matchMedia('(pointer: coarse)').matches) return;
-    if (root.hasAttribute('data-ctt')) return;
+    if (root.hasAttribute('data-ctt-ready')) return;
+    root.setAttribute('data-ctt-ready', '');
+    const touch = ios || navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
+    const key = 'chatu8-tt-ios.mode.v1';
+    let mode = 'auto';
+    try { mode = localStorage.getItem(key) || mode; } catch {}
+    let enabled, status;
+
+    function applyMode() {
+        enabled = mode === 'on' || (mode !== 'off' && touch);
+        if (enabled) { refreshMenu(); resize(); }
+        else {
+            root.removeAttribute('data-ctt');
+            root.removeAttribute('data-ctt-short');
+            for (const name of ['width','height','x','y']) root.style.removeProperty('--ctt-' + name);
+        }
+        if (status) status.textContent = !panel ? '等待智绘姬加载，请确认已启用原插件' :
+            (enabled ? '适配已开启' : '使用原布局');
+    }
+
+    function installControls() {
+        const host = document.getElementById('extensions_settings2') || document.getElementById('extensions_settings');
+        if (host && !document.getElementById('ctt-controls')) {
+            const block = document.createElement('div');
+            block.id = 'ctt-controls';
+            block.innerHTML = '<label for="ctt-mode">智绘姬 · TT 横竖屏适配</label>' +
+                '<select id="ctt-mode"><option value="auto">自动识别触屏设备</option>' +
+                '<option value="on">强制开启</option><option value="off">关闭适配</option></select><small></small>';
+            const select = block.querySelector('select');
+            status = block.querySelector('small');
+            select.value = mode;
+            select.addEventListener('change', () => {
+                mode = select.value;
+                try { localStorage.setItem(key,mode); } catch {}
+                applyMode();
+            });
+            host.append(block);
+            applyMode();
+        }
+    }
+
 
     const viewport = window.visualViewport;
     const layers = '#ch-settings-modal, .st-chatu8-edit-dialog, .st-chatu8-confirm-box, ' +
         '.st-chatu8-popup-bubble, .st-chatu8-workflow-viz-dialog, ' +
-        '.st-chatu8-entry-edit-modal, #st-chatu8-ai-dialog';
+        '.st-chatu8-entry-edit-modal, #st-chatu8-ai-dialog, .st-chatu8-position-modal-dialog, .st-chatu8-content-modal-dialog';
     let panel, nav, fab, picker, frame, settle;
     const set = (element, name, value) => {
         if (element.style.getPropertyValue(name) !== value) element.style.setProperty(name, value);
@@ -18,12 +57,12 @@
 
     // Use the original links so switching tabs still runs the extension's own handlers.
     function refreshMenu() {
-        if (!picker || !nav) return;
+        if (!enabled || !picker || !nav) return;
         const options = [new Option('全部栏目', '')];
         options[0].disabled = true;
         for (const link of nav.querySelectorAll('a[data-tab]')) {
             if (link.hidden || getComputedStyle(link).display === 'none') continue;
-            const option = new Option(link.innerText.trim(), link.dataset.tab);
+            const option = new Option(link.textContent.trim(), link.dataset.tab);
             option.selected = link.classList.contains('active');
             options.push(option);
         }
@@ -61,7 +100,7 @@
     }
 
     function positionFab() {
-        if (!fab) return;
+        if (!enabled || !fab) return;
         // Keep the saved position intact. The original drag uses transform until release.
         set(fab, '--ctt-left', fab.style.left || '20px');
         set(fab, '--ctt-top', fab.style.top || '65vh');
@@ -71,23 +110,24 @@
 
     function layout() {
         frame = 0;
-        if (viewport?.scale > 1.02) return; // Leave pinch zoom to WebKit.
+        if (!enabled || viewport?.scale > 1.02) return; // Leave pinch zoom to WebKit.
         const width = viewport?.width || innerWidth;
         const height = viewport?.height || innerHeight;
         const x = viewport?.offsetLeft || 0, y = viewport?.offsetTop || 0;
         for (const [key, value] of Object.entries({ width, height, x, y }))
             set(root, '--ctt-' + key, value + 'px');
         // A keyboard can make a portrait screen wider than its visible height.
-        root.dataset.ctt = width >= 540 && (innerWidth > innerHeight || width >= 760) ? 'side' : 'top';
-        root.toggleAttribute('data-ctt-short', height < 285);
+        root.dataset.ctt = width >= 540 && innerWidth > innerHeight ? 'side' : 'top';
+        root.toggleAttribute('data-ctt-short', height < 285 || (height < 415 && root.dataset.ctt === 'top'));
         positionFab();
         alignTab();
         revealInput();
     }
     function schedule() {
-        if (!frame) frame = requestAnimationFrame(layout);
+        if (enabled && !frame) frame = requestAnimationFrame(layout);
     }
     function resize() {
+        if (!enabled) return;
         schedule();
         clearTimeout(settle);
         settle = setTimeout(schedule, 320);
@@ -100,13 +140,16 @@
     const fabSize = typeof ResizeObserver === 'function' ? new ResizeObserver(positionFab) : null;
 
     function attach() {
+        installControls();
         const nextPanel = document.getElementById('ch-settings-modal');
         if (nextPanel !== panel) {
             menuChanges.disconnect();
             panel = nextPanel;
+            picker = null;
             nav = panel?.querySelector('.st-chatu8-nav');
             const close = panel?.querySelector('#ch-settings-modal-close');
             if (nav && close) {
+                panel.querySelector('.ctt-menu')?.remove();
                 const label = document.createElement('label');
                 label.className = 'ctt-menu';
                 label.textContent = '全部栏目 ▾';
@@ -120,13 +163,18 @@
                 });
                 label.append(picker);
                 close.before(label);
+                nav.addEventListener('click', event => {
+                    if (!enabled || !event.target.closest('a[data-tab]')) return;
+                    const content = panel.querySelector('.st-chatu8-content');
+                    if (content) content.scrollTop = 0;
+                });
                 close.setAttribute('aria-label', '关闭智绘姬设置');
                 menuChanges.observe(nav, { childList: true, subtree: true, attributes: true,
                     attributeFilter: ['class', 'style', 'hidden'] });
                 menuChanges.observe(panel, { attributes: true, attributeFilter: ['style', 'class'] });
                 refreshMenu();
             }
-            schedule();
+            applyMode();
         }
         const nextFab = document.getElementById('st-chatu8-fab');
         if (nextFab !== fab) {
@@ -141,7 +189,7 @@
         }
     }
     function start() {
-        layout();
+        applyMode();
         attach();
         // Both roots are inserted directly under body, sometimes after extension loading.
         new MutationObserver(attach).observe(document.body, { childList: true });
@@ -150,7 +198,7 @@
         viewport?.addEventListener('resize', resize, { passive: true });
         viewport?.addEventListener('scroll', schedule, { passive: true });
         document.addEventListener('focusin', e => {
-            if (e.target.closest(layers)) resize();
+            if (e.target.closest?.(layers)) resize();
         });
     }
     if (document.body) start();

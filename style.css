@@ -1,3 +1,8 @@
+#ctt-controls { display: grid; gap: 6px; padding: 10px 4px; }
+#ctt-controls select { margin: 0; width: 100%; font-size: 16px; min-height: 40px; }
+#ctt-controls small { opacity: .8; }
+html:not([data-ctt]) #ch-settings-modal .ctt-menu { display: none; }
+
 /* Only the companion's touch mode activates these overrides. */
 html[data-ctt] {
     --ctt-t: max(5px, env(safe-area-inset-top, 0px));
@@ -10,7 +15,8 @@ html[data-ctt] {
 
 html[data-ctt] :is(#ch-settings-modal, .st-chatu8-edit-backdrop, .st-chatu8-preview-backdrop,
     .st-chatu8-popup-overlay, .st-chatu8-entry-edit-modal-backdrop,
-    .st-chatu8-confirm-backdrop, .st-chatu8-workflow-viz-backdrop) {
+    .st-chatu8-confirm-backdrop, .st-chatu8-workflow-viz-backdrop,
+    .st-chatu8-position-modal-overlay, .st-chatu8-content-modal) {
     position: fixed !important;
     top: var(--ctt-y) !important;
     left: var(--ctt-x) !important;
@@ -154,6 +160,7 @@ html[data-ctt-short] #ch-settings-modal .st-chatu8-modal-header { padding-block:
 /* Controls and long profile names must fit even on compact iPhones. */
 html[data-ctt] :is(#ch-settings-modal, .st-chatu8-edit-dialog, .st-chatu8-confirm-box,
     .st-chatu8-entry-edit-modal, .st-chatu8-popup-bubble, #st-chatu8-ai-dialog,
+    .st-chatu8-position-modal-dialog, .st-chatu8-content-modal-dialog,
     .st-chatu8-workflow-viz-dialog) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]), textarea, select) {
     box-sizing: border-box;
     min-width: 0;
@@ -207,7 +214,8 @@ html[data-ctt] #ch-settings-modal .st-chatu8-sub-nav-link { flex: none; }
 
 /* Editor, settings popups, workflows and image preview use separate body roots. */
 html[data-ctt] :is(.st-chatu8-edit-dialog, .st-chatu8-entry-edit-modal, .st-chatu8-confirm-box,
-    .st-chatu8-popup-bubble, .st-chatu8-popup-bubble.mobile) {
+    .st-chatu8-popup-bubble, .st-chatu8-popup-bubble.mobile,
+    .st-chatu8-position-modal-dialog, .st-chatu8-content-modal-dialog) {
     box-sizing: border-box !important;
     min-width: 0 !important;
     min-height: 0 !important;
@@ -223,6 +231,7 @@ html[data-ctt] .st-chatu8-popup-bubble.mobile {
     position: relative !important;
     inset: auto !important;
     transform: none !important;
+    animation: none !important;
 }
 html[data-ctt] .st-chatu8-edit-backdrop .st-chatu8-edit-dialog {
     height: auto !important;
@@ -291,4 +300,37 @@ html[data-ctt] #st-chatu8-fab {
         calc(var(--ctt-x) + var(--ctt-width) - var(--ctt-r) - var(--ctt-fw, 50px))) !important;
     top: clamp(calc(var(--ctt-y) + var(--ctt-t)), var(--ctt-top, 65vh),
         calc(var(--ctt-y) + var(--ctt-height) - var(--ctt-b) - var(--ctt-fh, 50px))) !important;
+}
+
+/* Keep the syntax-highlight backdrop and its textarea on the same baseline. */
+html[data-ctt] .st-chatu8-edit-dialog .st-chatu8-edit-input-backdrop { font-size: 16px !important; }
+html[data-ctt] .st-chatu8-workflow-viz-toolbar { flex-wrap: wrap; }
+html[data-ctt] .st-chatu8-workflow-viz-header { flex-shrink: 0; }
+html[data-ctt-short] .st-chatu8-workflow-viz-dialog { overflow: auto; }
+html[data-ctt-short] .st-chatu8-workflow-viz-toolbar { max-height: 25vh; overflow: auto; }
+html[data-ctt-short] .st-chatu8-workflow-viz-body { min-height: 90px; }
+html[data-ctt] #ch-settings-modal .st-chatu8-settings-section { min-width: 0 !important; max-width: 100%; box-sizing: border-box; }
+html[data-ctt] #ch-settings-modal .st-chatu8-channel-toggle-group { flex-wrap: wrap; }
+html[data-ctt] #ch-settings-modal .st-chatu8-toggle { flex: none; }
+@media (max-width: 600px) {
+    html[data-ctt] #ch-settings-modal .st-chatu8-settings-section { padding: 10px; margin-bottom: 12px; }
+    html[data-ctt] #ch-settings-modal .st-chatu8-profile-controls > .st-chatu8-select { flex-basis: 100%; }
+    html[data-ctt] #ch-settings-modal .st-chatu8-icon-btn { min-width: 38px; padding: 6px; }
+}
+
+html[data-ctt] .st-chatu8-position-modal-dialog {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    max-width: min(540px, var(--ctt-w)) !important;
+}
+html[data-ctt] .st-chatu8-position-modal-dialog > * { flex-shrink: 0; }
+html[data-ctt] .st-chatu8-content-modal-dialog { max-width: min(700px, var(--ctt-w)) !important; }
+html[data-ctt] .st-chatu8-confirm-backdrop { position: fixed !important; }
+html[data-ctt] .st-chatu8-confirm-box { max-width: min(480px, var(--ctt-w)) !important; }
+html[data-ctt] .st-chatu8-popup-bubble { max-width: min(600px, var(--ctt-w)) !important; }
+html[data-ctt] #st-chatu8-ai-dialog.active {
+    top: calc(var(--ctt-y) + var(--ctt-t)) !important;
+    left: auto !important;
+    right: var(--ctt-r) !important;
 }
