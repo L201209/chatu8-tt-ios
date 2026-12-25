@@ -335,3 +335,232 @@ html[data-ctt] #st-chatu8-ai-dialog.active {
     left: auto !important;
     right: var(--ctt-r) !important;
 }
+
+/* 月映千山 • scope colors to Chatu8, leaving the host palette and saved presets alone. */
+.ctt-symbol, .ctt-landscape, html:not([data-ctt]) #ch-settings-modal .ctt-skin-field { display: none; }
+.ctt-skin-field {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+}
+#ch-settings-modal .ctt-skin-field {
+    border-radius: 12px; margin-bottom: 14px; padding: 12px 16px;
+    color: var(--st-chatu8-text-primary); background: var(--st-chatu8-bg-secondary);
+    border: 1px solid var(--st-chatu8-border-color);
+}
+#ch-settings-modal .ctt-appearance {
+    color: var(--st-chatu8-text-primary); background-color: var(--st-chatu8-bg-tertiary);
+    border: 1px solid var(--st-chatu8-border-color); min-height: 40px; border-radius: 10px; padding: 4px 10px;
+}
+html[data-ctt-skin] :is(#st-chatu8-settings, #st-chatu8-ai-dialog, .st-chatu8-edit-dialog,
+    .st-chatu8-popup-bubble, .st-chatu8-entry-edit-modal, .st-chatu8-confirm-box,
+    .st-chatu8-position-modal-dialog, .st-chatu8-content-modal-dialog, .st-chatu8-help-tooltip) {
+    color-scheme: dark;
+    --st-chatu8-bg-primary: #0c1b2b !important;
+    --st-chatu8-bg-secondary: #13273a !important;
+    --st-chatu8-bg-tertiary: #20394c !important;
+    --st-chatu8-border-color: #30485b !important;
+    --st-chatu8-text-primary: #e3eef4 !important;
+    --st-chatu8-text-secondary: #a7c0d1 !important;
+    --st-chatu8-text-muted: #94afc3 !important;
+    --st-chatu8-text-color: #dcecf6 !important;
+    --st-chatu8-text-highlight: #082327 !important;
+    --st-chatu8-accent-primary: #80dfce !important;
+    --st-chatu8-accent-secondary: #a2ebde !important;
+    --st-chatu8-accent-color: #84e1ce !important;
+    --st-chatu8-accent-primary-rgb: 128, 223, 206 !important;
+    --st-chatu8-input-bg: #0d2031 !important;
+    --st-chatu8-input-border: #385469 !important;
+    --st-chatu8-input-text: #f1fbff !important;
+    --st-chatu8-dropdown-bg: #0d2031 !important;
+    --st-chatu8-dropdown-text: #ebf6fc !important;
+    --st-chatu8-dropdown-list-bg: #13283c !important;
+    --st-chatu8-danger-primary: #993f50 !important;
+    --st-chatu8-danger-secondary: #bb4958 !important;
+    --st-chatu8-danger-text: #fff !important;
+    --st-chatu8-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --st-chatu8-border-radius: 11px;
+    --ctt-gold: #f2d8a3;
+    --ctt-jade: #87e4d3;
+}
+html[data-ctt-skin] #ch-settings-modal {
+    --ctt-banner: clamp(74px, 9.8vw, 122px);
+    background: rgba(3, 10, 20, .74);
+}
+html[data-ctt-skin] #ch-settings-modal > .st-chatu8-modal-content {
+    border-radius: 18px;
+    background: #0a1929;
+    box-shadow: 0 16px 52px #02091073, 0 0 0 1px #9ed4e136;
+    -webkit-tap-highlight-color: transparent;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-modal-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: var(--ctt-banner);
+    padding: 0 12px 0 24px;
+    border-bottom: 1px solid #add5df33;
+    background: #10273d;
+}
+html[data-ctt-skin] #ch-settings-modal .ctt-landscape {
+    display: block; pointer-events: none; position: absolute; top: 0; left: 50%; z-index: -2;
+    transform: translateX(-50%); width: calc(var(--ctt-banner) * 9.64);
+    height: 100%; max-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-modal-header::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, #061527b8, #08192e66 20%, transparent 40% 67%, #09172394);
+}
+html[data-ctt-skin] #ch-settings-modal h2 {
+    color: #fff5d7; font: 600 29px/1.3 "Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+    letter-spacing: .09em; text-shadow: 0 2px 10px #061321;
+}
+html[data-ctt-skin] #ch-settings-modal #ch-version-display {
+    color: #c3dde3; font: 500 12px/1.5 -apple-system, sans-serif; letter-spacing: .04em;
+    vertical-align: .17em;
+}
+html[data-ctt-skin] #ch-settings-modal #st-chatu8-ai-trigger {
+    animation: none; border-radius: 50%; box-shadow: 0 0 0 2px #112c41, 0 0 0 3px #ecd49b99; margin-left: 5px;
+}
+html[data-ctt-skin] #ch-settings-modal .ctt-menu {
+    color: #ebf7f9; border: 1px solid #aacbd850; background: #10293fbb;
+    border-radius: 20px; height: 38px; padding: 0 15px; font-weight: 500;
+}
+html[data-ctt-skin] #ch-settings-modal-close { color: #f4f6ed; font: 300 28px/1 system-ui; }
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-sidebar {
+    background: linear-gradient(165deg, #122b3e, #0b1b2b 85%); border-color: #284257;
+    padding: 10px 9px; gap: 10px;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-sidebar-header-buttons { gap: 5px; }
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-sidebar-btn {
+    color: #bdd6df; border: 1px solid #94cde525; border-radius: 10px;
+    background: #83cae009; font-size: 15px;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-nav { gap: 3px; scrollbar-width: none; }
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-nav::-webkit-scrollbar { display: none; }
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-nav-link {
+    display: flex; align-items: center; gap: 10px; padding: 10px 11px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; color: #b4ccda;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-nav-link[data-tab="runninghub_video"] {
+    font-size: clamp(12px, 1.65vw, 14px);
+}
+html[data-ctt-skin] #ch-settings-modal .ctt-symbol {
+    display: block; width: 18px; height: 18px; flex: none; pointer-events: none;
+    fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+    color: #85aaba;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-nav-link.active {
+    background: linear-gradient(105deg, #205355, #153948); color: #b5f6e8;
+    box-shadow: inset 0 0 0 1px #90e6da35, inset 3px 0 #7ddac7;
+}
+html[data-ctt-skin] #ch-settings-modal .active .ctt-symbol { color: #8ae5d2; }
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-content {
+    background: radial-gradient(ellipse at 45% -5%, #17405488, transparent 73%), #0b1929;
+    padding: clamp(10px, 1.7vw, 22px) clamp(9px, 2vw, 24px) 48px;
+    scrollbar-color: #3a586c transparent; scrollbar-width: thin;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-settings-section {
+    background: linear-gradient(118deg, #172f43, #122538 78%);
+    border: 1px solid #304b60; border-radius: 16px; padding: 17px 20px;
+    box-shadow: 0 5px 12px #06121f26, inset 0 1px #e0fbff09;
+    margin-bottom: 16px;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-settings-section > .st-chatu8-field:last-child { margin-bottom: 0; }
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-tab-content h3 {
+    font-weight: 600; font-size: 18px; color: #f4f8fa; letter-spacing: .03em;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-settings-section > h3 {
+    padding: 0 0 12px; margin: 0 0 14px; border-color: #9bc7d62e;
+}
+html[data-ctt-skin] #ch-settings-modal h3 > i { color: var(--ctt-gold); margin-right: 6px; }
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-field > label { font-size: 15px; color: #d4e5ee; }
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-help-icon { border-color: #597586; color: #acd1de; }
+html[data-ctt-skin] #ch-settings-modal :is(.st-chatu8-select,.st-chatu8-text-input,.st-chatu8-textarea) {
+    border: 1px solid #375266; background-color: #0d2031;
+    border-radius: 10px; color: #ecf8fc; box-shadow: inset 0 2px 6px #0313232b;
+}
+html[data-ctt-skin] #ch-settings-modal :is(.st-chatu8-select,.st-chatu8-text-input,.st-chatu8-textarea):focus {
+    border-color: #75d7c9; box-shadow: 0 0 0 3px #6ee8d31a; outline: none;
+}
+html[data-ctt-skin] #ch-settings-modal :is(.st-chatu8-btn,.st-chatu8-icon-btn) { border-radius: 10px; }
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-toggle .st-chatu8-slider {
+    background: #385166; box-shadow: inset 0 0 0 1px #bdebf419;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-toggle .st-chatu8-slider::before {
+    background: #d4e2eb; box-shadow: 0 2px 4px #05152344;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-toggle input:checked + .st-chatu8-slider {
+    background: linear-gradient(110deg,#56bfb4,#97e6ce); box-shadow: 0 0 12px #5bcfb31c;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-toggle input:checked + .st-chatu8-slider::before {
+    background: #0b3639; box-shadow: inset 0 0 0 1px #053634;
+}
+html[data-ctt-skin] #ch-settings-modal .st-chatu8-scroll-btn {
+    background: #18354ce8; color: var(--ctt-jade); border-color: #538694;
+}
+html[data-ctt-skin] :is(.st-chatu8-popup-bubble,.st-chatu8-edit-dialog,.st-chatu8-entry-edit-modal,.st-chatu8-confirm-box) {
+    background-color: #13273a; border: 1px solid #375469; border-radius: 16px;
+}
+@media (max-height: 550px) {
+    html[data-ctt-skin] #ch-settings-modal { --ctt-banner: 54px; }
+    html[data-ctt-skin] #ch-settings-modal h2 { font-size: 21px; }
+}
+@media (min-width: 740px) and (min-height: 350px) and (max-height: 550px) {
+    html[data-ctt-skin] #ch-settings-modal { --ctt-banner: 64px; }
+}
+@media (max-width: 810px) {
+    html[data-ctt-skin] #ch-settings-modal .st-chatu8-sidebar { padding: 6px; gap: 6px; }
+    html[data-ctt-skin] #ch-settings-modal .st-chatu8-nav-link { gap: 6px; padding-inline: 6px; font-size: 13px; }
+    html[data-ctt-skin] #ch-settings-modal .ctt-symbol { width: 16px; height: 16px; }
+}
+@media (max-width: 600px) {
+    html[data-ctt-skin] #ch-settings-modal .st-chatu8-settings-section { padding: 13px 12px; margin-bottom: 12px; }
+    html[data-ctt-skin] #ch-settings-modal .st-chatu8-field > label { flex-basis: 138px; }
+    html[data-ctt-skin] #ch-settings-modal .st-chatu8-modal-header { padding: 0 2px 0 12px; gap: 2px; }
+    html[data-ctt-skin] #ch-settings-modal .st-chatu8-modal-header::after {
+        background: linear-gradient(90deg,#051726de, #08192e99 26%,transparent 46% 57%,#091723aa 85%);
+    }
+    html[data-ctt-skin] #ch-settings-modal h2 { font-size: 20px; }
+    html[data-ctt-skin] #ch-settings-modal #ch-version-display { display: none; }
+    html[data-ctt-skin] #ch-settings-modal .ctt-menu { padding: 0 8px; font-size: 13px; height: 36px; }
+    html[data-ctt-skin] #ch-settings-modal .st-chatu8-nav-link { padding-inline: 10px; font-size: 14px; }
+}
+html[data-ctt-short][data-ctt-skin] #ch-settings-modal { --ctt-banner: 44px; }
+
+/* Use transform and opacity for motion. No animation loop runs in JavaScript. */
+@keyframes ctt-mist { from { transform: translateX(-26px); } to { transform: translateX(32px); } }
+@keyframes ctt-twinkle { from { opacity: .4; } to { opacity: 1; } }
+@keyframes ctt-trail {
+    0%, 12% { opacity: 0; transform: translate(70px,-27px); }
+    15% { opacity: .85; }
+    21%, 100% { opacity: 0; transform: translate(-44px,17px); }
+}
+@keyframes ctt-glimmer { from { transform: translateX(-3px); opacity: .45; } to { transform: translateX(3px); opacity: .95; } }
+@keyframes ctt-sail { from { transform: translate(-10px,0); } to { transform: translate(12px,1px); } }
+@keyframes ctt-page { from { opacity: .3; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+@keyframes ctt-select { from { transform: scale(.86); } 65% { transform: scale(1.13); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+    html[data-ctt-skin="motion"] #ch-settings-modal .ctt-shooting-star { animation: ctt-trail 11s linear infinite; }
+    html[data-ctt-skin="motion"] #ch-settings-modal .ctt-stars { animation: ctt-twinkle 2.8s ease-in-out infinite alternate; }
+    html[data-ctt-skin="motion"] #ch-settings-modal .ctt-drift { animation: ctt-mist 12s ease-in-out infinite alternate; }
+    html[data-ctt-skin="motion"] #ch-settings-modal .ctt-glints { animation: ctt-glimmer 1.85s ease-in-out infinite alternate; }
+    html[data-ctt-skin="motion"] #ch-settings-modal .ctt-boat { animation: ctt-sail 9s ease-in-out infinite alternate; }
+    html[data-ctt-skin="motion"] #ch-settings-modal .st-chatu8-tab-content.active { animation: ctt-page .25s ease-out; }
+    html[data-ctt-skin="motion"] #ch-settings-modal .active .ctt-symbol { animation: ctt-select .32s ease-out; }
+    html[data-ctt-skin="motion"] #ch-settings-modal .st-chatu8-slider::before { transition: transform .32s cubic-bezier(.2,1.45,.38,1); }
+    html[data-ctt-skin="motion"] #ch-settings-modal :is(.st-chatu8-sidebar-btn,.st-chatu8-btn,.st-chatu8-nav-link,.ctt-menu,#ch-settings-modal-close) {
+        transition: transform .15s ease, color .18s ease, background-color .18s ease;
+    }
+    html[data-ctt-skin="motion"] #ch-settings-modal :is(.st-chatu8-sidebar-btn,.st-chatu8-btn,.st-chatu8-nav-link,.ctt-menu,#ch-settings-modal-close):active {
+        transform: scale(.96);
+    }
+}
+html[data-ctt-skin="still"] #ch-settings-modal :is(.st-chatu8-tab-content.active,.st-chatu8-slider,.st-chatu8-nav-link,.st-chatu8-sidebar-btn),
+html[data-ctt-skin="still"] #ch-settings-modal .st-chatu8-slider::before {
+    animation: none; transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-ctt-skin] #ch-settings-modal :is(.st-chatu8-tab-content.active,.st-chatu8-slider,.st-chatu8-nav-link,.st-chatu8-sidebar-btn),
+    html[data-ctt-skin] #ch-settings-modal .st-chatu8-slider::before { animation: none; transition: none; }
+}
