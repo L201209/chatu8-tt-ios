@@ -18,7 +18,7 @@
         else {
             root.removeAttribute('data-ctt');
             root.removeAttribute('data-ctt-short');
-            for (const name of ['width','height','x','y']) root.style.removeProperty('--ctt-' + name);
+            for (const name of ['width','height','x','y','bar']) root.style.removeProperty('--ctt-' + name);
         }
         if (status) status.textContent = !panel ? '等待智绘姬加载，请确认已启用原插件' :
             (enabled ? '适配已开启' : '使用原布局');
@@ -108,12 +108,50 @@
         set(fab, '--ctt-fh', fab.offsetHeight + 'px');
     }
 
+    // TT's toolbar can sit below the iOS status area or overlap it. Measure
+    // the lower edge relative to the visible viewport, not the sum of heights.
+    const barIds = ['top-bar', 'top-settings-holder', 'ai-config-button'];
+    const barSize = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
+    const barChanges = new MutationObserver(resize);
+    let bars = [];
+    function watchBars() {
+        const next = barIds.map(id => document.getElementById(id)).filter(Boolean);
+        if (next.length === bars.length && next.every((el, i) => el === bars[i])) return;
+        barSize?.disconnect();
+        barChanges.disconnect();
+        bars = next;
+        for (const el of bars) {
+            barSize?.observe(el);
+            barChanges.observe(el, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+        }
+        schedule();
+    }
+
+    function toolbarInset(x, y, width) {
+        let bottom = 0;
+        for (const el of bars) {
+            const rect = el.getBoundingClientRect();
+            // A full-height wrapper or an expanded drawer is not the toolbar.
+            if (!rect.width || !rect.height || rect.right <= x || rect.left >= x + width ||
+                rect.bottom <= y || rect.bottom - y > Math.min(180, innerHeight * 0.45)) continue;
+            const style = getComputedStyle(el);
+            if (style.visibility !== 'visible' || style.opacity === '0') continue;
+            bottom = Math.max(bottom, rect.bottom - y);
+        }
+        if (bottom) return Math.ceil(bottom) + 6 + 'px';
+        // Some TT themes replace the standard toolbar nodes.
+        if (!bars.length) return 'max(0px, calc(var(--topBarBlockSize, 48px) + 6px - var(--ctt-y)))';
+        return '0px';
+    }
+
     function layout() {
         frame = 0;
         if (!enabled || viewport?.scale > 1.02) return; // Leave pinch zoom to WebKit.
         const width = viewport?.width || innerWidth;
         const height = viewport?.height || innerHeight;
         const x = viewport?.offsetLeft || 0, y = viewport?.offsetTop || 0;
+        watchBars();
+        set(root, '--ctt-bar', toolbarInset(x, y, width));
         for (const [key, value] of Object.entries({ width, height, x, y }))
             set(root, '--ctt-' + key, value + 'px');
         // A keyboard can make a portrait screen wider than its visible height.
@@ -141,6 +179,7 @@
 
     function attach() {
         installControls();
+        watchBars();
         const nextPanel = document.getElementById('ch-settings-modal');
         if (nextPanel !== panel) {
             menuChanges.disconnect();
@@ -197,6 +236,9 @@
             window.addEventListener(event, resize, { passive: true });
         viewport?.addEventListener('resize', resize, { passive: true });
         viewport?.addEventListener('scroll', schedule, { passive: true });
+        document.addEventListener('transitionend', e => {
+            if (bars.includes(e.target)) schedule();
+        });
         document.addEventListener('focusin', e => {
             if (e.target.closest?.(layers)) resize();
         });

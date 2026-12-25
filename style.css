@@ -5,7 +5,8 @@ html:not([data-ctt]) #ch-settings-modal .ctt-menu { display: none; }
 
 /* Only the companion's touch mode activates these overrides. */
 html[data-ctt] {
-    --ctt-t: max(5px, env(safe-area-inset-top, 0px));
+    --ctt-safe-t: env(safe-area-inset-top, 0px);
+    --ctt-t: max(5px, var(--ctt-safe-t), var(--ctt-bar, 0px));
     --ctt-r: max(5px, env(safe-area-inset-right, 0px));
     --ctt-b: max(5px, env(safe-area-inset-bottom, 0px));
     --ctt-l: max(5px, env(safe-area-inset-left, 0px));
